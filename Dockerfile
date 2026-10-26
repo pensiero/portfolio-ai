@@ -9,7 +9,8 @@ WORKDIR /app
 
 # Install production dependencies against the lockfile for reproducible builds.
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+RUN npm ci --omit=dev && npm cache clean --force \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 # Application source (public/, lib/, server.js). content/ and logs/ are excluded
 # by .dockerignore; the bio is mounted at runtime.

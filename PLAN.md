@@ -25,6 +25,13 @@ Adding a style = drop a file in `public/options/` + add one `manifest.json` entr
 
 ## Done
 
+**Image security (2026-10-26)**
+
+- Updated Express 4 and its dependency tree (`proxy-addr` 2.0.8, `body-parser` 1.20.9,
+  `ip-address` 10.7.5); removed npm/npx from the runtime image. Rebuilt with
+  `--platform linux/amd64 --pull` as `20261026-105903`; Trivy reported no HIGH or
+  CRITICAL vulnerabilities, and npm audit reported no vulnerabilities.
+
 **Bug fixes**
 
 - Bio can no longer leak: it lives in `content/` outside the served `public/` root (the old static-file 403 guard was
